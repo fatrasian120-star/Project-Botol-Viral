@@ -7,6 +7,7 @@ ap.add_argument("--fast", action="store_true", help="draft cepat (anti-alias ren
 ap.add_argument("--dry", action="store_true", help="tanpa suara narator (untuk tes)")
 ap.add_argument("--snap", default="", help="simpan PNG pada detik tertentu, mis. 1.5,10,30")
 ap.add_argument("--out", default="out")
+ap.add_argument("--story", default="story", help="nama modul cerita: story atau story_makan")
 args = ap.parse_args()
 if args.fast: os.environ.setdefault("SS", "1.0")
 FPS = int(os.environ.get("FPS", "24" if args.fast else "30"))
@@ -15,8 +16,9 @@ import numpy as np
 from PIL import Image
 from multiprocessing import get_context
 from engine import *
-import engine, sfx, story
-from story import Tm, SHOTS
+import importlib, engine, sfx
+mod = importlib.import_module(args.story); Tm, SHOTS = mod.Tm, mod.SHOTS
+CAPCOL = dict(KIRI=(1, .62, .2), KANAN=(.4, .95, .45), TERBALIK=(1, .32, .36)); CAPCOL.update(getattr(mod, 'CAPCOL', {}))
 
 VOICE = os.environ.get("VOICE", "id-ID-ArdiNeural")     # alternatif: id-ID-GadisNeural (suara perempuan)
 RATE, PITCH = os.environ.get("RATE", "+6%"), os.environ.get("PITCH", "+0Hz")
@@ -101,7 +103,7 @@ def caption(im, g):
     cur = next((c for c in CAPS if c[0] <= g < c[1] + .06), None)
     if not cur: return im
     cv = Cv(im, copy=False); txt = cur[2]
-    col = ORANGE_ if "KIRI" in txt else GREEN_ if "KANAN" in txt else RED_ if "TERBALIK" in txt else WHITE
+    col = next((c for k, c in CAPCOL.items() if k in txt), WHITE)
     size = min(104, 930 / (len(txt) * .78)) * lerp(.8, 1, back((g - cur[0]) / .16))
     cv.text(txt, W / 2, 1655, size, col, 15, INK)
     return cv.im
