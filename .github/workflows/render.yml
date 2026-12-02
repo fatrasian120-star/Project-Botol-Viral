@@ -8,6 +8,11 @@ on:
         type: choice
         options: [final, draft]
         default: final
+      story:
+        description: "Cerita"
+        type: choice
+        options: [story, story_makan]
+        default: story
       voice:
         description: "Suara narator"
         type: choice
@@ -38,7 +43,7 @@ jobs:
       - name: Render video
         env:
           VOICE: ${{ inputs.voice }}
-        run: python build.py ${{ inputs.mode == 'draft' && '--fast' || '' }}
+        run: python build.py --story ${{ inputs.story }} ${{ inputs.mode == 'draft' && '--fast' || '' }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
