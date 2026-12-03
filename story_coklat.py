@@ -62,7 +62,7 @@ def c_study(T):
         for i in range(3):
             g = t - (a + l * (st + .08 + .08 * i))
             if g > 0:
-                sc = back(g / .3); cv.rect(x - 90 * sc, 660 + i * 190 - 80 * sc, x + 90 * sc, 660 + i * 190 + 80 * sc, INK, r=16); cv.rect(x - 82 * sc, 608 + i * 190 - 80 * sc, x + 82 * sc, 592 + i * 190 + 80 * sc, WHITE, r=12)
+                sc = back(g / .3); cv.rect(x - 90 * sc, 660 + i * 190 - 80 * sc, x + 90 * sc, 660 + i * 190 + 80 * sc, INK, r=16); cv.rect(x - 82 * sc, 668 + i * 190 - 80 * sc, x + 82 * sc, 652 + i * 190 + 80 * sc, WHITE, r=12)
                 for k in range(3): cv.rect(x - 55 * sc, 660 + i * 190 - 40 * sc + k * 30 * sc, x + (55 - k * 18) * sc, 660 + i * 190 - 28 * sc + k * 30 * sc, col, r=4)
     if t - (a + l * .9) > 0: cv.text("?", W / 2, 840, 220 * back((t - (a + l * .9)) / .4), YELLOW, 14, INK)
     return cv

@@ -53,11 +53,14 @@ class Cv:
         s.d.line(xy, fill=c, width=w, joint="curve"); r = w / 2
         for x, y in xy: s.d.ellipse((x - r, y - r, x + r, y + r), fill=c)
     def ellipse(s, x, y, rx, ry, fill=None, line=None, lw=2, a=1):
+        rx, ry = abs(rx), abs(ry)
         s.d.ellipse(((x - rx) * S, (y - ry) * S, (x + rx) * S, (y + ry) * S),
                     fill=s.c(fill, a) if fill else None, outline=s.c(line, a) if line else None, width=max(1, round(lw * S)))
     def circle(s, x, y, r, fill=None, line=None, lw=2, a=1): s.ellipse(x, y, r, r, fill, line, lw, a)
     def rect(s, x0, y0, x1, y1, fill, a=1, r=0):
-        if r: s.d.rounded_rectangle((x0 * S, y0 * S, x1 * S, y1 * S), r * S, fill=s.c(fill, a))
+        x0, x1 = min(x0, x1), max(x0, x1); y0, y1 = min(y0, y1), max(y0, y1)
+        r = min(r, (x1 - x0) / 2, (y1 - y0) / 2)
+        if r > 0: s.d.rounded_rectangle((x0 * S, y0 * S, x1 * S, y1 * S), r * S, fill=s.c(fill, a))
         else: s.d.rectangle((x0 * S, y0 * S, x1 * S, y1 * S), fill=s.c(fill, a))
     def text(s, t, x, y, size, fill=WHITE, lw=0, col=INK, a=1, anchor="mm"):
         if size < 6: return

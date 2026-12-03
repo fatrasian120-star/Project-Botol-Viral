@@ -56,21 +56,21 @@ def trim(x):
 
 async def tts_all(texts, voice, rate, pitch):
     import edge_tts
-    sem = asyncio.Semaphore(3)
-    async def one(i, t):
-        async with sem:
-            for k in range(4):
-                try: await edge_tts.Communicate(t, voice, rate=rate, pitch=pitch).save(f"{OUT}/v{i}.mp3"); return
-                except Exception as e: print("  tts retry", i, e); await asyncio.sleep(2 + k * 2)
-            raise RuntimeError("edge-tts gagal")
-    await asyncio.gather(*[one(i, t) for i, t in enumerate(texts)])
+    for i, t in enumerate(texts):           # satu per satu + coba ulang, supaya tidak diblokir server
+        for k in range(6):
+            try: await edge_tts.Communicate(t, voice, rate=rate, pitch=pitch).save(f"{OUT}/v{i}.mp3"); break
+            except Exception as e: print("  tts retry", i, k, str(e)[:70], flush=True); await asyncio.sleep(3 + k * 3)
+        else: raise RuntimeError(f"edge-tts gagal pada kalimat {i}")
 
 def voices(texts):
     if args.dry: return [np.zeros(int(SR * (len(t) / 14 + .4))) for t in texts]
     tries = [(VOICE, RATE, PITCH)] + ([PRESETS["ardi"]] if VOICE != PRESETS["ardi"][0] else [])
     for v in tries:
         try:
-            print("Suara:", v); asyncio.run(tts_all(texts, *v)); return [trim(decode(f"{OUT}/v{i}.mp3")) for i in range(len(texts))]
+            print("Suara:", v)
+            for f in os.listdir(OUT):
+                if f.startswith("v") and f.endswith(".mp3"): os.remove(f"{OUT}/{f}")
+            asyncio.run(tts_all(texts, *v)); return [trim(decode(f"{OUT}/v{i}.mp3")) for i in range(len(texts))]
         except Exception as e: print("!! suara gagal:", v[0], e)
     if shutil.which("espeak-ng"):
         out = []
