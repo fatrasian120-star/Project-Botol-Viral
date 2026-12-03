@@ -1,0 +1,32 @@
+name: Tes Suara
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Buat contoh semua suara
+        run: python build.py --voicetest
+
+      - name: Publish contoh suara ke Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: tes-suara-${{ github.run_number }}
+          name: Contoh Suara #${{ github.run_number }}
+          files: out/tes_*.mp3

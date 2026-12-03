@@ -11,13 +11,13 @@ on:
       story:
         description: "Cerita"
         type: choice
-        options: [story, story_makan, story_es, story_angin, story_kerokan, story_air]
+        options: [story, story_makan, story_es, story_angin, story_kerokan, story_air, story_coklat]
         default: story
       voice:
         description: "Suara narator"
         type: choice
-        options: [id-ID-ArdiNeural, id-ID-GadisNeural]
-        default: id-ID-ArdiNeural
+        options: [ardi, ardi_ceria, ardi_tenang, gadis, gadis_ceria, gadis_lembut, ava, andrew, emma, brian, osman, yasmin]
+        default: ardi
 
 permissions:
   contents: write
