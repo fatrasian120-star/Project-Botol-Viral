@@ -11,7 +11,7 @@ on:
       story:
         description: "Cerita"
         type: choice
-        options: [story, story_makan, story_es, story_angin, story_kerokan]
+        options: [story, story_makan, story_es, story_angin, story_kerokan, story_air]
         default: story
       voice:
         description: "Suara narator"
@@ -49,7 +49,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: video-shorts
-          path: out/video.mp4
+          path: |
+            out/video.mp4
+            out/paket_upload.txt
           retention-days: 14
 
       - name: Publish to Release (download mp4 langsung dari HP)
@@ -57,4 +59,6 @@ jobs:
         with:
           tag_name: video-${{ github.run_number }}
           name: Video #${{ github.run_number }}
-          files: out/video.mp4
+          files: |
+            out/video.mp4
+            out/paket_upload.txt
