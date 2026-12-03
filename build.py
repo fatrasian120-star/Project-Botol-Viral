@@ -7,7 +7,9 @@ ap.add_argument("--fast", action="store_true", help="draft cepat (anti-alias ren
 ap.add_argument("--dry", action="store_true", help="tanpa suara narator (untuk tes)")
 ap.add_argument("--snap", default="", help="simpan PNG pada detik tertentu, mis. 1.5,10,30")
 ap.add_argument("--out", default="out")
-ap.add_argument("--story", default="story", help="nama modul cerita: story atau story_makan")
+ap.add_argument("--story", default="story", help="nama modul cerita, mis. story_air")
+ap.add_argument("--voice", default=os.environ.get("VOICE", "ardi"), help="nama preset suara (lihat PRESETS) atau nama suara edge-tts")
+ap.add_argument("--voicetest", action="store_true", help="buat contoh suara semua preset")
 args = ap.parse_args()
 if args.fast: os.environ.setdefault("SS", "1.0")
 FPS = int(os.environ.get("FPS", "24" if args.fast else "30"))
@@ -20,8 +22,23 @@ import importlib, engine, sfx
 mod = importlib.import_module(args.story); Tm, SHOTS = mod.Tm, mod.SHOTS
 CAPCOL = dict(KIRI=(1, .62, .2), KANAN=(.4, .95, .45), TERBALIK=(1, .32, .36)); CAPCOL.update(getattr(mod, 'CAPCOL', {}))
 
-VOICE = os.environ.get("VOICE", "id-ID-ArdiNeural")     # alternatif: id-ID-GadisNeural (suara perempuan)
-RATE, PITCH = os.environ.get("RATE", "+6%"), os.environ.get("PITCH", "+0Hz")
+PRESETS = {   # nama: (suara edge-tts, kecepatan, nada)
+    "ardi": ("id-ID-ArdiNeural", "+6%", "+0Hz"),            # laki-laki, standar
+    "ardi_ceria": ("id-ID-ArdiNeural", "+14%", "+4Hz"),     # laki-laki, energik
+    "ardi_tenang": ("id-ID-ArdiNeural", "-2%", "-4Hz"),     # laki-laki, berat & tenang
+    "gadis": ("id-ID-GadisNeural", "+6%", "+0Hz"),          # perempuan, standar
+    "gadis_ceria": ("id-ID-GadisNeural", "+14%", "+4Hz"),   # perempuan, energik
+    "gadis_lembut": ("id-ID-GadisNeural", "+0%", "-2Hz"),   # perempuan, lembut
+    "ava": ("en-US-AvaMultilingualNeural", "+6%", "+0Hz"),       # eksperimen (multibahasa)
+    "andrew": ("en-US-AndrewMultilingualNeural", "+6%", "+0Hz"), # eksperimen (multibahasa)
+    "emma": ("en-US-EmmaMultilingualNeural", "+6%", "+0Hz"),     # eksperimen (multibahasa)
+    "brian": ("en-US-BrianMultilingualNeural", "+6%", "+0Hz"),   # eksperimen (multibahasa)
+    "osman": ("ms-MY-OsmanNeural", "+6%", "+0Hz"),          # eksperimen (Melayu, laki-laki)
+    "yasmin": ("ms-MY-YasminNeural", "+6%", "+0Hz"),        # eksperimen (Melayu, perempuan)
+}
+_sel = args.voice.strip()
+VOICE, RATE, PITCH = PRESETS.get(_sel, (_sel, "+6%", "+0Hz"))
+RATE, PITCH = os.environ.get("RATE", RATE), os.environ.get("PITCH", PITCH)
 SR = sfx.SR; LEAD, GAP, TAIL, HALF = .3, .3, .5, .3
 OUT = args.out; os.makedirs(OUT, exist_ok=True)
 
@@ -37,29 +54,42 @@ def trim(x):
     x = x / max(.01, np.abs(x).max()) * .95
     return np.tanh(1.5 * x) / np.tanh(1.5)
 
-async def tts_all(texts):
+async def tts_all(texts, voice, rate, pitch):
     import edge_tts
     sem = asyncio.Semaphore(3)
     async def one(i, t):
         async with sem:
             for k in range(4):
-                try: await edge_tts.Communicate(t, VOICE, rate=RATE, pitch=PITCH).save(f"{OUT}/v{i}.mp3"); return
+                try: await edge_tts.Communicate(t, voice, rate=rate, pitch=pitch).save(f"{OUT}/v{i}.mp3"); return
                 except Exception as e: print("  tts retry", i, e); await asyncio.sleep(2 + k * 2)
             raise RuntimeError("edge-tts gagal")
     await asyncio.gather(*[one(i, t) for i, t in enumerate(texts)])
 
 def voices(texts):
     if args.dry: return [np.zeros(int(SR * (len(t) / 14 + .4))) for t in texts]
-    try:
-        asyncio.run(tts_all(texts)); return [trim(decode(f"{OUT}/v{i}.mp3")) for i in range(len(texts))]
-    except Exception as e:
-        print("!! edge-tts gagal:", e)
-        if shutil.which("espeak-ng"):
-            out = []
-            for i, t in enumerate(texts):
-                subprocess.run(["espeak-ng", "-v", "id", "-s", "150", "-w", f"{OUT}/v{i}.wav", t], check=True); out.append(trim(decode(f"{OUT}/v{i}.wav")))
-            return out
-        print("!! Lanjut tanpa suara narator."); return [np.zeros(int(SR * (len(t) / 14 + .4))) for t in texts]
+    tries = [(VOICE, RATE, PITCH)] + ([PRESETS["ardi"]] if VOICE != PRESETS["ardi"][0] else [])
+    for v in tries:
+        try:
+            print("Suara:", v); asyncio.run(tts_all(texts, *v)); return [trim(decode(f"{OUT}/v{i}.mp3")) for i in range(len(texts))]
+        except Exception as e: print("!! suara gagal:", v[0], e)
+    if shutil.which("espeak-ng"):
+        out = []
+        for i, t in enumerate(texts):
+            subprocess.run(["espeak-ng", "-v", "id", "-s", "150", "-w", f"{OUT}/v{i}.wav", t], check=True); out.append(trim(decode(f"{OUT}/v{i}.wav")))
+        return out
+    print("!! Lanjut tanpa suara narator."); return [np.zeros(int(SR * (len(t) / 14 + .4))) for t in texts]
+
+def voicetest():
+    import edge_tts
+    txt = "Halo! Ini contoh suara narator untuk video Shorts kamu. Tahukah kamu, tutup botol ternyata punya cerita yang menarik?"
+    async def one(name, v, r, p):
+        try: await edge_tts.Communicate(txt, v, rate=r, pitch=p).save(f"{OUT}/tes_{name}.mp3"); print("OK  ", name)
+        except Exception as e: print("GAGAL", name, "-", e)
+    async def run():
+        for name, (v, r, p) in PRESETS.items(): await one(name, v, r, p)
+    asyncio.run(run())
+
+if args.voicetest: voicetest(); sys.exit()
 
 # ---------------- timeline ----------------
 texts = [l for s in SHOTS for l in s["lines"]]
