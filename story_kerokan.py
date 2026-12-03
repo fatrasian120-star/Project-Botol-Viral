@@ -151,3 +151,6 @@ SHOTS = [
  dict(draw=k_end, fx=k_end_fx, lines=["Jadi kesimpulannya, kerokan bisa jadi pijatan yang bikin nyaman, tapi bukan obat.", "Lakukan pelan-pelan dengan alat bersih, dan kalau gejalanya berat atau tidak membaik, periksa ke dokter."]),
  dict(draw=k_teaser, fx=k_teaser_fx, lines=["Besok, kita bahas benarkah harus minum delapan gelas air putih sehari. Follow ya!"]),
 ]
+
+
+PACKAGE = {'judul': 'Kerokan Itu Ampuh? Ini Penjelasannya (Jangan Salah Paham!) 🪙', 'deskripsi': 'Badan nggak enak, langsung minta dikerok, lalu terasa lega. Tapi benarkah kerokan itu ampuh? Jawabannya tidak sesederhana itu.\n\nRingkasan: garis merah adalah pembuluh darah kecil yang pecah akibat gesekan. Rasa lega bisa muncul dari efek hangat, pijatan, dan rileks, dengan bukti penelitian yang masih terbatas. Kerokan bukan obat penyebab sakit. Hindari atau tanyakan dokter jika minum pengencer darah, kulit bermasalah, atau punya gangguan pembekuan darah.\n\nInformasi umum, bukan pengganti saran dokter.\n\nBesok: benarkah harus minum 8 gelas air putih sehari? Follow ya!', 'hashtag': '#kerokan #masukangin #mitosvsfakta #kesehatan #tahukahkamu #edukasi #shorts', 'komentar': 'Kamu tim kerokan atau tim pijat? Tulis di komentar 👇'}

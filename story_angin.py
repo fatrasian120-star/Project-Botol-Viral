@@ -146,3 +146,6 @@ SHOTS = [
  dict(draw=a_end, fx=a_end_fx, lines=["Jadi kesimpulannya, masuk angin adalah istilah untuk tubuh yang kelelahan dan tidak fit.", "Istirahat cukup, makan teratur, dan banyak minum air."]),
  dict(draw=a_teaser, fx=a_teaser_fx, lines=["Besok, kita bahas benarkah kerokan itu ampuh. Follow ya!"]),
 ]
+
+
+PACKAGE = {'judul': "Apa Sih Sebenarnya 'Masuk Angin'? Ternyata... 😮", 'deskripsi': "Perut kembung, badan pegal, pusing, lalu orang bilang 'kamu masuk angin'. Tapi apa sebenarnya masuk angin itu? Ternyata ini bukan diagnosis resmi dalam dunia kedokteran.\n\nRingkasan: masuk angin adalah sebutan untuk sekumpulan gejala, biasanya terkait kelelahan, kurang tidur, telat makan, stres, atau awal infeksi virus. Waspadai tanda bahaya seperti demam tinggi, nyeri dada, sesak napas, atau muntah terus-menerus, segera periksa ke dokter.\n\nInformasi umum, bukan pengganti saran dokter.\n\nBesok: benarkah kerokan itu ampuh? Follow ya!", 'hashtag': '#masukangin #mitosvsfakta #kesehatan #tahukahkamu #edukasi #shorts #faktaunik', 'komentar': "Biasanya kamu 'masuk angin' karena apa? Telat makan atau begadang? 👇"}

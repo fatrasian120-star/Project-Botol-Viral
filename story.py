@@ -270,3 +270,6 @@ SHOTS = [
  dict(draw=outro, fx=outro_fx, lines=["Jadi sekarang kamu tahu: tutup botol itu bukan asal diputar ke kiri.", "Ada tangan, ada otot, bahkan ada soal keselamatan di baliknya.", "Dan sekarang, setiap kali kamu membuka botol... kamu akan ingat video ini."]),
  dict(draw=teaser, fx=teaser_fx, lines=["Besok, kita bahas kenapa jarum jam berputar ke kanan. Follow ya!"]),
 ]
+
+
+PACKAGE = {'judul': 'Ternyata Ini Alasan Tutup Botol Dibuka ke KIRI 😳', 'deskripsi': 'Kamu pasti sudah ribuan kali membuka tutup botol, tapi tahu nggak kenapa arahnya ke kiri? Ternyata ada hubungannya dengan tangan kamu, otot lengan, bahkan soal keselamatan! Tonton sampai habis, ada plot twist soal pedal sepeda dan tabung gas.\n\nCatatan: ini adalah penjelasan yang paling banyak diterima, asal-usul arah ulir sebenarnya punya beberapa teori.\n\nBesok: kenapa jarum jam berputar ke kanan? Follow supaya tidak ketinggalan fakta unik lainnya!', 'hashtag': '#faktaunik #tahukahkamu #edukasi #shorts #sains #fakta #belajar #animasi', 'komentar': 'Menurut kamu, benda apa lagi yang arah putarnya ternyata terbalik? Tulis di komentar 👇'}

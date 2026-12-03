@@ -149,3 +149,6 @@ SHOTS = [
  dict(draw=e_end, fx=e_end_fx, lines=["Jadi kesimpulannya, es bukan penyebab langsung batuk.", "Yang penting jaga kebersihan, jangan berlebihan, dan kalau batuk tidak kunjung reda, periksa ke dokter."]),
  dict(draw=e_teaser, fx=e_teaser_fx, lines=["Besok, kita bahas apa sebenarnya masuk angin itu. Follow ya!"]),
 ]
+
+
+PACKAGE = {'judul': 'Minum Es Bikin Batuk? Ini Jawaban yang Sebenarnya 🧊', 'deskripsi': 'Dari kecil kita sering dilarang minum es karena katanya bikin batuk. Benarkah? Ternyata jawabannya tidak sesederhana itu, dan ada hal yang tetap perlu diwaspadai.\n\nRingkasan: batuk dan pilek disebabkan virus, bukan dinginnya minuman. Tapi tenggorokan yang sedang radang dan es yang tidak bersih tetap bisa jadi masalah.\n\nInformasi umum, bukan pengganti saran dokter. Kalau batuk tidak kunjung reda, periksa ke dokter.\n\nBesok: apa sih sebenarnya masuk angin? Follow ya!', 'hashtag': '#mitosvsfakta #minumes #batuk #kesehatan #tahukahkamu #edukasi #shorts #faktaunik', 'komentar': 'Kamu dulu pernah dilarang minum es juga? Apa alasan yang orang tuamu bilang? 👇'}

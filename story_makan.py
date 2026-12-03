@@ -156,3 +156,6 @@ SHOTS = [
  dict(draw=m_end, fx=m_end_fx, lines=["Jadi kesimpulannya, bukan soal jam delapan.", "Yang penting total kalori, pilihan makanan, dan beri jeda dua sampai tiga jam sebelum tidur."]),
  dict(draw=m_teaser, fx=m_teaser_fx, lines=["Sekarang kamu sudah tahu mitosnya. Besok, kita bahas benarkah minum es bikin batuk. Follow ya!"]),
 ]
+
+
+PACKAGE = {'judul': 'Makan Malam Setelah Jam 8 Bikin Gemuk? Ini Faktanya 😳', 'deskripsi': 'Mitos yang sudah kamu dengar bertahun-tahun, ternyata tidak sesederhana itu. Tonton sampai habis untuk plot twist-nya!\n\nRingkasan: yang paling menentukan adalah total kalori, pilihan makanan, dan jeda sebelum tidur, bukan jamnya.\n\nInformasi umum, bukan pengganti saran dokter atau ahli gizi. Orang dengan kondisi tertentu (misalnya asam lambung atau diabetes) punya aturan makan sendiri.\n\nBesok: benarkah minum es bikin batuk? Follow untuk mitos vs fakta lainnya!', 'hashtag': '#mitosvsfakta #faktaunik #tahukahkamu #kesehatan #edukasi #shorts #gayahidupsehat', 'komentar': 'Kamu tim makan malam atau tim puasa malam? Ceritakan kebiasaanmu di komentar 👇'}

@@ -137,6 +137,10 @@ if __name__ == "__main__":
     if args.snap:
         for t in args.snap.split(","): frame_image(float(t)).save(f"{OUT}/snap_{float(t):06.2f}.png"); print("snap", t)
         sys.exit()
+    pk = getattr(mod, "PACKAGE", None)
+    if pk:
+        with open(f"{OUT}/paket_upload.txt", "w", encoding="utf-8") as f:
+            f.write(f"JUDUL\n{pk['judul']}\n\nDESKRIPSI\n{pk['deskripsi']}\n\nHASHTAG\n{pk['hashtag']}\n\nKOMENTAR TERSEMAT (opsional)\n{pk['komentar']}\n")
     make_audio(f"{OUT}/audio.wav"); print("Audio selesai. Mulai render frame...")
     crf, preset = ("23", "veryfast") if args.fast else ("17", "medium")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
