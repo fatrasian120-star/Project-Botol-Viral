@@ -11,7 +11,7 @@ on:
       story:
         description: "Cerita"
         type: choice
-        options: [story, story_makan, story_es, story_angin, story_kerokan, story_air, story_coklat]
+        options: [story, story_makan, story_es, story_angin, story_kerokan, story_air, story_coklat, story_jari]
         default: story
       voice:
         description: "Suara narator"
@@ -37,7 +37,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
           pip install -r requirements.txt
 
       - name: Render video
