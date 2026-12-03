@@ -11,7 +11,7 @@ on:
       story:
         description: "Cerita"
         type: choice
-        options: [story, story_makan, story_es, story_angin]
+        options: [story, story_makan, story_es, story_angin, story_kerokan]
         default: story
       voice:
         description: "Suara narator"
